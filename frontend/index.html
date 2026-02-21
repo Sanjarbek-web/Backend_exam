@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mashina bozori — e'lonlar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="container header-content">
+      <h1>Mashina bozori</h1>
+      <div class="auth-controls">
+        <button class="btn btn-outline" id="btn-show-login">Kirish</button>
+        <button class="btn btn-primary" id="btn-show-register">Ro'yxatdan o'tish</button>
+        <div id="user-menu" class="user-menu" style="display:none;">
+          <span>Salom, <strong id="current-user-name"></strong></span>
+          <button class="btn btn-outline" id="btn-logout">Chiqish</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Modal overlay + auth forms -->
+    <div id="auth-modal" class="modal" style="display:none;">
+      <div class="modal-content">
+        <button class="modal-close" id="modal-close">×</button>
+
+        <!-- Login form -->
+        <div id="form-login" class="auth-form active">
+          <h2>Kirish</h2>
+          <form id="login-form">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" name="email" required placeholder="example@email.com">
+            </div>
+            <div class="form-group">
+              <label>Parol</label>
+              <input type="password" name="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Kirish</button>
+          </form>
+          <div class="auth-links">
+            <a href="#" id="link-forgot">Parolni unutdingizmi?</a><br>
+            <a href="#" id="link-to-register">Hisobingiz yo'qmi? Ro'yxatdan o'ting</a>
+          </div>
+        </div>
+
+        <!-- Register form -->
+        <div id="form-register" class="auth-form" style="display:none;">
+          <h2>Ro'yxatdan o'tish</h2>
+          <form id="register-form">
+            <div class="form-group">
+              <label>Ism Familiya</label>
+              <input type="text" name="full_name" required placeholder="Ism Familiya">
+            </div>
+            <div class="form-group">
+              <label>Yosh</label>
+              <input type="number" name="age" required min="18" placeholder="yosh">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" name="email" required placeholder="example@email.com">
+            </div>
+            <div class="form-group">
+              <label>Parol</label>
+              <input type="password" name="password" required minlength="6" placeholder="Min. 6 ta belgi">
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Ro'yxatdan o'tish</button>
+          </form>
+          <div class="auth-links">
+            <a href="#" id="link-to-login">Hisobingiz bormi? Kirish</a>
+          </div>
+        </div>
+
+        <!-- Verify OTP -->
+        <div id="form-verify" class="auth-form" style="display:none;">
+          <h2>OTP tasdiqlash</h2>
+          <form id="verify-form">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" name="email" readonly>
+            </div>
+            <div class="form-group">
+              <label>OTP kod</label>
+              <input type="text" name="otp" required maxlength="6" placeholder="123456">
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Tasdiqlash</button>
+          </form>
+          <div class="auth-links">
+            <a href="#" id="btn-resend-otp">Kodni qayta yuborish</a>
+          </div>
+        </div>
+
+        <!-- Forgot password -->
+        <div id="form-forgot" class="auth-form" style="display:none;">
+          <h2>Parolni tiklash</h2>
+          <form id="forgot-form">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" name="email" required placeholder="example@email.com">
+            </div>
+            <button type="submit" class="btn btn-primary full-width">OTP yuborish</button>
+          </form>
+          <div class="auth-links">
+            <a href="#" id="link-back-to-login">Orqaga</a>
+          </div>
+        </div>
+
+        <!-- Reset password -->
+        <div id="form-reset" class="auth-form" style="display:none;">
+          <h2>Yangi parol o'rnatish</h2>
+          <form id="reset-form">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" name="email" readonly>
+            </div>
+            <div class="form-group">
+              <label>OTP</label>
+              <input type="text" name="otp" required maxlength="6">
+            </div>
+            <div class="form-group">
+              <label>Yangi parol</label>
+              <input type="password" name="newPassword" required minlength="6">
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Parolni yangilash</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Yangi e'lon qo'shish -->
+    <section id="add-car-section" style="display:none; margin-top: 2rem;">
+      <h2>Yangi e'lon joylashtirish</h2>
+      <form id="add-car-form" class="car-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Marka</label>
+            <input type="text" name="marka" required>
+          </div>
+          <div class="form-group">
+            <label>Model</label>
+            <input type="text" name="model" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Yil</label>
+            <input type="number" name="year" required min="1900">
+          </div>
+          <div class="form-group">
+            <label>Rang</label>
+            <input type="text" name="color">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Yurgan masofa (km)</label>
+            <input type="number" name="distance" required min="0">
+          </div>
+          <div class="form-group">
+            <label>Narx (so'm)</label>
+            <input type="number" name="price" required min="0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Karobka</label>
+          <select name="gearbox" required>
+            <option value="Avtomat">Avtomat</option>
+            <option value="Mexanik">Mexanik</option>
+            <option value="Robot">Robot</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Kategoriya</label>
+          <select name="category" id="select-category-add" required>
+            <option value="">Tanlang</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Tavsif</label>
+          <textarea name="description" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Rasm yuklash</label>
+          <input type="file" name="image" accept="image/*">
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width">E'lonni joylashtirish</button>
+      </form>
+    </section>
+
+    <!-- Asosiy e'lonlar ro'yxati -->
+    <section id="cars-section">
+      <div class="section-header">
+        <h2>E'lonlar</h2>
+        <div class="filters">
+          <select id="filter-category">
+            <option value="">Barcha kategoriyalar</option>
+          </select>
+          <button class="btn btn-primary" id="btn-add-car" style="display:none;">
+            + Yangi e'lon
+          </button>
+        </div>
+      </div>
+
+      <div id="cars-list" class="car-grid"></div>
+    </section>
+
+    <!-- Bitta e'lon detallari -->
+    <section id="car-detail-section" style="display:none;">
+      <button class="btn btn-outline" id="btn-back-to-list">← Orqaga</button>
+      <div id="car-detail-content" class="car-detail"></div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
